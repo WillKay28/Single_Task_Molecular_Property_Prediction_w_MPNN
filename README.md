@@ -28,22 +28,6 @@ Training directly on these values could cause the model to focus excessively on 
 Instead, we will train using log-transformed toxicity values. 
 When making predictions, we will apply the inverse log transformation to convert the predicted values back to their original scale.
 
-### Project structure
-```sh
-mkdir -p data/raw
-mkdir -p data/processed
-mkdir -p notebooks
-mkdir -p src/data
-mkdir -p src/features
-mkdir -p src/models
-mkdir -p src/evaluation
-mkdir -p src/inference
-mkdir -p api
-mkdir -p frontend
-mkdir -p artifacts
-mkdir -p reports/figures
-mkdir -p tests
-```
 
 ### Create a Conda Environment
 ```sh
@@ -165,33 +149,4 @@ streamlit run frontend/app.py
 ```
 
 On your browser, go to http://localhost:8501
-
-
-### Examine the Molecular graph representation
-Before training anything, we must understand what RDKit does to represent a molecule with a graph
-Consider ethanol:
-    CCO
-
-It has 3 atoms: Carbon, Carbon, Oxygen
-And 2 chemical bonds.
-
-Our graph generator creates 3 important tensors:
-```sh
-1. x:          Numerical representation of atoms
-2. edge_index: Describes which atoms are connected
-3. edge_attr:  Numerical representation of chemical bonds
-```
-
-For this implementation:
-- Each atom has 133 features.
-- Each bond has 14 features.
-- Each chemical bond is represented in both directions.
-For ethanol, the shapes should be:
-
-x          = [3, 133]
-edge_index = [2, 4]
-edge_attr  = [4, 14]
-
-This is the input that our neural network will receive and understand as a graph and not an ordinary numerical feature vector. 
-
 

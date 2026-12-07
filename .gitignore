@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .pytest_cache/
 data/processed/
+graph_rep.md
