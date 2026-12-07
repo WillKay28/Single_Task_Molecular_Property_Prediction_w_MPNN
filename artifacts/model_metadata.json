@@ -1,0 +1,19 @@
+{
+  "run_id": "30dada85b03f42728cb8e126acd38854",
+  "target_column": "Toxicity Value",
+  "target_transform": "log10",
+  "target_mean": 2.4502293059591724,
+  "target_std": 0.6473964721489416,
+  "best_epoch": 53,
+  "test_log_metrics": {
+    "mae": 0.3904392550031468,
+    "rmse": 0.5719606988516087,
+    "r2": 0.41717800902463364
+  },
+  "test_original_metrics": {
+    "mae": 448.18117483507444,
+    "rmse": 1534.6159723735404,
+    "r2": -0.06321700704271649
+  },
+  "device": "cuda"
+}
